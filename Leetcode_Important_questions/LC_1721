@@ -1,0 +1,38 @@
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
+class Solution {
+    public ListNode swapNodes(ListNode head, int k) {
+        int n = 0;
+        ListNode temp = head;
+        ListNode temp2 = head;
+        while(temp!=null){
+            n++;
+            temp = temp.next;
+        }
+        int last = n-k+1;
+        temp = head;
+        temp2 = head;
+        int it = 1;
+        while(it<k){
+            temp = temp.next;
+            it++;
+        }
+        it = 1;
+        while(it<last){
+            temp2 = temp2.next;
+            it++;
+        }
+        int val = temp.val;
+        temp.val = temp2.val;
+        temp2.val = val;
+        return head;
+    }
+}

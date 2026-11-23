@@ -1,0 +1,38 @@
+LC_1352
+class ProductOfNumbers {
+    private List<Integer> prefix;
+
+    public ProductOfNumbers() {
+        prefix = new ArrayList<>();
+        prefix.add(1);          // multiplicative identity
+    }
+    
+    public void add(int num) {
+        if (num == 0) {
+            // reset everything after a zero
+            prefix = new ArrayList<>();
+            prefix.add(1);
+        } else {
+            // append new prefix product
+            prefix.add(prefix.get(prefix.size() - 1) * num);
+        }
+    }
+    
+    public int getProduct(int k) {
+        int n = prefix.size();
+        // if k reaches back past the last zero → product is 0
+        if (k >= n) {
+            return 0;
+        }
+        // product of last k numbers
+        return prefix.get(n - 1) / prefix.get(n - 1 - k);
+    }
+}
+
+
+/**
+ * Your ProductOfNumbers object will be instantiated and called as such:
+ * ProductOfNumbers obj = new ProductOfNumbers();
+ * obj.add(num);
+ * int param_2 = obj.getProduct(k);
+ */

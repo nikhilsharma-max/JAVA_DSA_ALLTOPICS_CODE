@@ -1,0 +1,41 @@
+class Solution {
+    long base = 100007L;
+    long mod = 1_000_000_007L;//1e9+7
+    public int smallestUniqueSubarray(int[] nums) {
+       int left = 1,right = nums.length;
+       int ans = nums.length;
+       while(left<=right){
+            int mid = left+(right-left)/2;
+            if(isPossible(nums,mid)){
+                ans = Math.min(ans,mid);
+                right = mid-1;
+            }else{
+                left = mid+1;
+            }
+       } 
+       return ans;
+    }
+
+    public boolean isPossible(int nums[],int k){
+        Map<Long,Integer> hm = new HashMap<>();
+        long hash = 0L;
+        long power = 1L;
+        for(int i = 0;i<k;i++){
+            //hash of first window
+            hash = (hash*base+nums[i])%mod;
+            if(i<k-1){
+                power = (power*base)%mod;
+            }
+        }
+        hm.put(hash,1);
+        for(int i = k;i<nums.length;i++){
+            hash = (hash-(nums[i-k]*power)%mod+mod)%mod;
+            hash = (hash*base+nums[i])%mod;
+            hm.put(hash,hm.getOrDefault(hash,0)+1);
+        }
+        for(int val:hm.values()){
+            if(val==1)return true;
+        }
+        return false;
+    }
+}

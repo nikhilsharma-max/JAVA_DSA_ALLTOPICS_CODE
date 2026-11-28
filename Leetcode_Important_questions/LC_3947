@@ -1,0 +1,47 @@
+class Solution {
+    public class Pair implements Comparable<Pair>{
+        int price;
+        int factor;
+        public Pair(int price,int factor){
+            this.price= price;
+            this.factor = factor;
+        }
+        @Override
+        public int compareTo(Pair p2){
+            return this.price-p2.price;
+        }
+    }
+    public int maximumSaleItems(int[][] items, int budget) {
+        int n = items.length;
+        PriorityQueue<Pair> pq = new PriorityQueue<>();
+        int cheapestPrice = Integer.MAX_VALUE;
+        int maxFactor = Integer.MIN_VALUE;
+        for(int i = 0;i<n;i++){
+            cheapestPrice = Math.min(cheapestPrice,items[i][1]);
+            maxFactor = Math.max(maxFactor,items[i][0]);
+        }
+        int freq[] = new int[maxFactor+1];
+        for(int i = 0;i<n;i++){
+            freq[items[i][0]]++;
+        }
+        for(int i = 1;i<maxFactor+1;i++){
+            for(int j = i*2;j<maxFactor+1;j+=i){
+                freq[i]+=freq[j];
+            }
+        }
+        for(int i = 0;i<n;i++){
+            if((items[i][1]<=2*cheapestPrice) && (freq[items[i][0]]>1)){
+                pq.add(new Pair(items[i][1],freq[items[i][0]]-1));
+            }
+        }
+        int total = 0;
+        while(!pq.isEmpty() && budget>0){
+            Pair curr = pq.remove();
+            int include = Math.min(curr.factor,budget/curr.price);
+            total+=2*include;
+            budget-=(curr.price*include);
+        }
+        total+=budget/cheapestPrice;
+        return total;
+    }
+}

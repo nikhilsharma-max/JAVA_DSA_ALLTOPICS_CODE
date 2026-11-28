@@ -1,0 +1,29 @@
+import java.util.Stack;
+
+class Solution {
+    public boolean isPalindrome(ListNode head) {
+        if (head == null || head.next == null) return true;
+        ListNode slow = head;
+        ListNode fast = head;
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+        Stack<Integer> st = new Stack<>();
+        ListNode curr = head;
+        while (curr != slow) {        
+            st.push(curr.val);
+            curr = curr.next;
+        }
+        if (fast != null) {
+            slow = slow.next;
+        }
+        while (slow != null) {
+            if (st.isEmpty() || slow.val != st.pop()) {
+                return false;
+            }
+            slow = slow.next;
+        }
+        return st.isEmpty();
+    }
+}

@@ -1,3 +1,39 @@
+// For this solution, I can currently go with three approaches:
+// 1. Using recursion
+// 2. By using the stack
+// 3. By using reversing the linked list
+// I would go with recursion only because it is the best possible solution. Along with it, it is the shortest code which I can write for this.
+// I am also pinning the solution of using stack along with the recursion code. It is written below the recursion code. Kindly do check that also. 
+//One more thing that I thought of was using a pair class, which will include the next node along with the integer value, but it was redundant because we are directly getting the new node, so we can use the value from that only. 
+// And this will be the final verdict from my side. 
+// Solution 01
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
+class Solution {
+    public ListNode removeNodes(ListNode head) {
+        if(head==null || head.next==null)return head;
+        ListNode newHead = removeNodes(head.next);
+        if(head.val < newHead.val){
+            return newHead;
+        }else{
+            head.next = newHead;
+        }
+        return head;
+    }
+}
+
+
+//Solution 02
+
+
 /**
  * Definition for singly-linked list.
  * public class ListNode {

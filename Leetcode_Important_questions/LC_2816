@@ -1,0 +1,29 @@
+// Solution 01 by recursion
+// This can also be solved by using stack and reversing the linkedlist. You guys must try that approach too.
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
+class Solution {
+    public ListNode doubleIt(ListNode head) {
+        if(head==null)return head;
+        int lastCarry = getCarry(head);
+        if(lastCarry==0)return head;
+        ListNode newHead = new ListNode(lastCarry);
+        newHead.next = head;
+        return newHead;
+    }
+    public int getCarry(ListNode head){
+        if(head==null)return 0;
+        int carry = getCarry(head.next);
+        int val = head.val*2+carry;
+        head.val = val%10;
+        return val/10;
+    }
+}

@@ -1,0 +1,30 @@
+class Solution {
+    public double knightProbability(int n, int k, int row, int column) {
+        if (k == 0) return 1.0;
+
+        Queue<int[]> q = new LinkedList<>();
+        int[][] dir = {{1,2},{-1,2},{2,1},{2,-1},{-2,1},{-2,-1},{1,-2},{-1,-2}};
+        q.add(new int[]{row, column});
+        double result = 1.0;
+
+        for (int move = 0; move < k; move++) {
+            int size = q.size();
+            if (size == 0) return 0.0;          // all knights already fell off
+
+            int totalValid = 0;
+            for (int i = 0; i < size; i++) {
+                int[] curr = q.remove();
+                for (int[] d : dir) {
+                    int new_i = curr[0] + d[0];
+                    int new_j = curr[1] + d[1];
+                    if (new_i < 0 || new_j < 0 || new_i >= n || new_j >= n) continue;
+                    totalValid++;
+                    q.add(new int[]{new_i, new_j});
+                }
+            }
+            // Multiply by the average survival probability of this move
+            result *= (double) totalValid / (size * 8.0);
+        }
+        return result;
+    }
+}

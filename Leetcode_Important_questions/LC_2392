@@ -1,0 +1,69 @@
+class Solution {
+    public int[][] buildMatrix(int k, int[][] rowConditions, int[][] colConditions) {
+        int n = rowConditions.length;
+        int m = colConditions.length;
+        ArrayList<Integer> rowGraph[] = new ArrayList[k];
+        ArrayList<Integer> colGraph[] = new ArrayList[k];
+        //boolean vis[] = new boolean[k];
+        for(int i = 0;i<k;i++){
+            rowGraph[i] = new ArrayList<>();
+        }
+        for(int i = 0;i<k;i++){
+            colGraph[i] = new ArrayList<>();
+        }
+        //Building Row Graph
+        for(int row[]:rowConditions){
+            rowGraph[row[0]-1].add(row[1]-1);
+        }
+        for(int col[]:colConditions){
+            colGraph[col[0]-1].add(col[1]-1);
+        }
+
+        List<Integer> topSortCol = getTopSortOrder(colGraph);
+        List<Integer> topSortRow = getTopSortOrder(rowGraph);
+        if (topSortCol.size() < k || topSortRow.size() < k) {
+            return new int[0][];
+        }
+        int result[][] = new int[k][k];
+        
+        Map<Integer,Integer> topSortColMap = new HashMap<>();
+        for(int i = 0;i<topSortCol.size();i++){
+            topSortColMap.put(topSortCol.get(i),i);
+        }
+        for(int i = 0;i<topSortRow.size();i++){
+            int col = topSortColMap.get(topSortRow.get(i));
+            result[i][col] = topSortRow.get(i)+1;
+        }
+        return result;
+    }
+
+    //Writing logic to get TopSort order
+    public ArrayList<Integer> getTopSortOrder(ArrayList<Integer> graph[]){
+        int n = graph.length;
+        int indeg[] = new int[n];
+        for(int i = 0;i<n;i++){
+            ArrayList<Integer> neigh = graph[i];
+            if(neigh!=null && neigh.size()!=0)
+                for(int val:neigh){
+                    indeg[val]++;
+                }
+        }
+        ArrayList<Integer> result = new ArrayList<>();
+        Queue<Integer> q = new LinkedList<>();
+        for(int i = 0;i<n;i++){
+            if(indeg[i]==0)q.add(i);
+        }
+        while(!q.isEmpty()){
+            int curr = q.remove();
+            result.add(curr);
+            ArrayList<Integer> neigh = graph[curr];
+            if(neigh!=null && neigh.size()!=0){
+                for(int ne:neigh){
+                    indeg[ne]--;
+                    if(indeg[ne]==0)q.add(ne);
+                }
+            }
+        }
+        return result;
+    }
+}

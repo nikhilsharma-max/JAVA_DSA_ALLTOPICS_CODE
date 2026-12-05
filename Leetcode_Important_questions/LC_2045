@@ -1,0 +1,56 @@
+class Solution {
+    public int secondMinimum(int n, int[][] edges, int time, int change) {
+        List<Integer>[] graph = new ArrayList[n + 1];
+        for (int i = 0; i <= n; i++) {
+            graph[i] = new ArrayList<>();
+        }
+        for (int[] e : edges) {
+            graph[e[0]].add(e[1]);
+            graph[e[1]].add(e[0]);
+        }
+
+        // d1[i] = shortest time to reach i
+        // d2[i] = second shortest time to reach i
+        int[] d1 = new int[n + 1];
+        int[] d2 = new int[n + 1];
+        Arrays.fill(d1, Integer.MAX_VALUE);
+        Arrays.fill(d2, Integer.MAX_VALUE);
+        d1[1] = 0;
+
+        // PriorityQueue ordered by time
+        PriorityQueue<int[]> pq = new PriorityQueue<>((a, b) -> a[0] - b[0]);
+        pq.offer(new int[]{0, 1}); // {time, node}
+
+        while (!pq.isEmpty()) {
+            int[] curr = pq.poll();
+            int t = curr[0];
+            int u = curr[1];
+
+            // We already found the second minimum to n
+            if (u == n && d2[n] != Integer.MAX_VALUE) {
+                return d2[n];
+            }
+
+            // Handle traffic light
+            // If we arrive during a red light, we must wait until it turns green
+            if ((t / change) % 2 == 1) {
+                t = (t / change + 1) * change;
+            }
+
+            for (int v : graph[u]) {
+                int newTime = t + time;
+
+                if (newTime < d1[v]) {
+                    d2[v] = d1[v];
+                    d1[v] = newTime;
+                    pq.offer(new int[]{newTime, v});
+                } else if (newTime > d1[v] && newTime < d2[v]) {
+                    d2[v] = newTime;
+                    pq.offer(new int[]{newTime, v});
+                }
+            }
+        }
+
+        return -1; // should never reach here as per problem constraints
+    }
+}

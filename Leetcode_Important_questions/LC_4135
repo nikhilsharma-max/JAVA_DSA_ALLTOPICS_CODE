@@ -1,0 +1,37 @@
+class Solution {
+    public int minStepsToTarget(int[][] grid, int[] target) {
+        Queue<int[]> q = new LinkedList<>();
+        int dr[] = {-1,0,1,0};
+        int dc[] = {0,1,0,-1};
+        int bits[] = {1,2,4,8};
+        int n = grid.length;
+        int m = grid[0].length;
+        int[][] dist = new int[n][m];
+        for(int d[]:dist)Arrays.fill(d,-1);
+        for(int i = 0;i<n;i++){
+            for(int j = 0;j<m;j++){
+                if((i==0 && ((grid[i][j]&1)>0)) || (i==n-1 && ((grid[i][j]&4)>0)) || (j==0 && ((grid[i][j]&8)>0)) || (j==m-1 && ((grid[i][j]&2)>0))){
+                    q.add(new int[]{i,j});
+                    dist[i][j] = 1;
+                }
+            }
+        }
+
+        while(!q.isEmpty()){
+            int curr[] = q.remove();
+            int r = curr[0];
+            int c = curr[1];
+            if(r==target[0] && c==target[1])return dist[r][c];
+            for(int d= 0;d<4;d++){
+                int nr = r+dr[d];
+                int nc = c+dc[d];
+                if(nr<0 || nc<0 || nr>=n || nc>=m)continue;
+                if(dist[nr][nc]==-1 && ((grid[r][c]&bits[d])>0)){
+                    dist[nr][nc]=dist[r][c]+1;
+                    q.add(new int[]{nr,nc});
+                }
+            }
+        }
+        return -1;
+    }
+}

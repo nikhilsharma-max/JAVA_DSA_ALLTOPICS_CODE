@@ -1,0 +1,53 @@
+class Solution {
+
+    public class State{
+        String key;
+        long cost;
+        public State(String key,long cost){
+            this.key = key;
+            this.cost = cost;
+        }
+    }
+    public int sortArray(int[] nums, int[] pre, int[] cost) {
+        String startKey = toKey(nums);
+        Arrays.sort(nums);
+        String destKey = toKey(nums);
+
+        Map<String,Long> map = new HashMap<>();
+        PriorityQueue<State> pq = new PriorityQueue<>((a,b)->{
+            return Long.compare(a.cost,b.cost);
+        });
+        pq.add(new State(startKey,0));
+        map.put(startKey,0L);
+        while(!pq.isEmpty()){
+            State curr = pq.remove();
+            if(curr.cost>map.getOrDefault(curr.key,Long.MAX_VALUE)){
+                continue;
+            }
+            if(curr.key.equals(destKey))return (int)curr.cost;
+            for(int i = 0;i<cost.length;i++){
+                int len = pre[i];
+                String nextKey = reversePrefix(curr.key,len);
+                long nextCost = curr.cost+cost[i];
+                if(nextCost< map.getOrDefault(nextKey,Long.MAX_VALUE)){
+                    map.put(nextKey,nextCost);
+                    pq.add(new State(nextKey,nextCost));
+                }
+            }
+        }
+
+        return - 1;
+
+    }
+
+    public String reversePrefix(String s,int len){
+        StringBuilder sb = new StringBuilder(s.substring(0,len));
+        return sb.reverse().toString() + s.substring(len);
+    }
+
+    public String toKey(int arr[]){
+        StringBuilder sb = new StringBuilder();
+        for(int num:arr)sb.append(num);
+        return sb.toString();
+    }
+}

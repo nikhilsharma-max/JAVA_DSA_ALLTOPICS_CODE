@@ -1,0 +1,41 @@
+class Solution {
+    public int minOperations(int[] nums) {
+        int n = nums.length;
+        Map<Integer, Integer> parent = new HashMap<>();
+
+        // Initialize each distinct value as its own parent
+        for (int x : nums) {
+            parent.putIfAbsent(x, x);
+        }
+
+        // Union mirrored pairs
+        for (int i = 0; i < n / 2; i++) {
+            int a = nums[i];
+            int b = nums[n - 1 - i];
+            union(parent, a, b);
+        }
+
+        // Count distinct roots (connected components)
+        Set<Integer> roots = new HashSet<>();
+        for (int x : parent.keySet()) {
+            roots.add(find(parent, x));
+        }
+
+        return parent.size() - roots.size();
+    }
+
+    private int find(Map<Integer, Integer> parent, int x) {
+        if (parent.get(x) != x) {
+            parent.put(x, find(parent, parent.get(x))); // path compression
+        }
+        return parent.get(x);
+    }
+
+    private void union(Map<Integer, Integer> parent, int a, int b) {
+        int ra = find(parent, a);
+        int rb = find(parent, b);
+        if (ra != rb) {
+            parent.put(ra, rb); // or parent.put(rb, ra); either is fine
+        }
+    }
+}

@@ -1,0 +1,43 @@
+class Solution {
+    int parent[];
+    int rank[];
+    private void union(int i,int j){
+        int pi = find(i);
+        int pj = find(j);
+        if(pi!=pj){
+            if(rank[pi]>rank[pj]){
+                parent[pj] = pi;
+            }else if(rank[pi]<rank[pj]){
+                parent[pi] = pj;
+            }else{
+                parent[pj] = pi;
+                rank[pi]++;
+            }
+        }
+    }
+    private int find(int i){
+        if(parent[i] == i)return i;
+        return find(parent[i]);
+    }
+    public int removeStones(int[][] stones) {
+        int n = stones.length;
+        parent = new int[n];
+        rank = new int[n];
+        for(int i = 0;i<n;i++)parent[i] = i;
+        for(int i = 0;i<n;i++){
+            for(int j = i+1;j<n;j++){
+                //if(parent[i]==parent[j])continue;
+                if((stones[i][0]==stones[j][0]) || (stones[i][1]==stones[j][1])){
+                    union(i,j);
+                }
+            }
+        }
+        int groups = 0;
+        for(int i = 0;i<n;i++){
+            if(parent[i]==i){
+                groups++;
+            }
+        }
+        return n-groups;
+    }
+}

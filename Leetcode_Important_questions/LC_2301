@@ -1,0 +1,110 @@
+// Solution 01
+
+class Solution {
+    public boolean matchReplacement(String s, String sub, char[][] mappings) {
+        int n = s.length();
+        int m = sub.length();
+        Map<Character, Set<Character>> adj = new HashMap<>();
+        for (char[] ch : mappings) {
+            adj.computeIfAbsent(ch[0], k -> new HashSet<>()).add(ch[1]);
+        }
+
+        for (int i = 0; i <= n - m; i++) {
+            boolean match = true;
+            for (int j = 0; j < m; j++) {
+                char fromS   = s.charAt(i + j);
+                char fromSub = sub.charAt(j);
+
+                if (fromS != fromSub) {
+                    if (!adj.containsKey(fromSub) || !adj.get(fromSub).contains(fromS)) {
+                        match = false;
+                        break;
+                    }
+                }
+            }
+            if (match) return true;
+        }
+        return false;
+    }
+}
+
+
+
+
+// Solution 02: However this gives TLE, but its good to understand recursive approach
+class Solution {
+    Map<String,Boolean> dp;
+    public boolean matchReplacement(String s, String sub, char[][] mappings) {
+        Set<String> set = new HashSet<>();
+        int n = s.length();
+        int m = sub.length();
+        dp = new HashMap<>();
+
+        // Making set of substring
+        // Time: O((n - m + 1) * m)  → creating each substring of length m takes O(m)
+        // Space: O((n - m + 1) * m) → storing up to (n-m+1) strings of length m
+        for(int i = 0;i<n-m+1;i++){
+            String substr = new String(s.substring(i,i+m));
+            set.add(substr);
+        }
+        
+        // Making adjacency list of mappings
+        // Time: O(|mappings|)
+        // Space: O(|mappings|)  (in worst case each mapping is unique)
+        Map<Character,List<Character>> adj = new HashMap<>();
+        for(char ch[]:mappings){
+            adj.computeIfAbsent(ch[0],k->new ArrayList<>()).add(ch[1]);
+        }
+
+        //solve call function
+        // Time & Space of the whole recursive exploration is analysed inside solve()
+        StringBuilder newSub = new StringBuilder(sub);
+        return solve(0,newSub,adj,set);
+    }
+
+    private boolean solve(int idx,StringBuilder sub,Map<Character,List<Character>> adj,Set<String> set){
+        // Base case
+        // Time: O(m)  → converting StringBuilder to String and HashSet lookup
+        // Space: O(1) extra (apart from the string itself)
+        if(idx>=sub.length()){
+            if(set.contains(sub.toString())){
+                return true;
+            }
+            return false;
+        }
+
+        // Memoization key construction
+        // Time: O(m)  → sub.toString() creates a new string of length m
+        // Space: O(m) for the key string
+        String key = sub.toString()+idx;
+        if(dp.containsKey(key))return dp.get(key);
+
+        boolean ans = false;
+
+        // Option 1: do not replace the current character
+        // This call contributes to the overall branching factor
+        ans |= solve(idx+1,sub,adj,set);
+
+        // Option 2: try all possible replacements for the current character
+        // Let d = average number of mappings per character
+        // In the worst case the recursion tree size is O((d+1)^m)
+        // Each node does O(m) work for the key, so total time is O(m * (d+1)^m)
+        // Space: O(m) recursion depth + O(m * number of distinct states) for the DP table
+        // Number of distinct states ≤ (number of possible strings) * m ≤ (alphabet^m)*m
+        // which in practice is bounded by the memoization map size
+        if(adj.containsKey(sub.charAt(idx))){
+            for(char ch:adj.get(sub.charAt(idx))){
+                char curr = sub.charAt(idx);
+                sub.setCharAt(idx,ch);
+                ans |= solve(idx+1,sub,adj,set);
+                sub.setCharAt(idx,curr);
+            }
+        }
+
+        // Storing the result
+        // Time: O(1) amortized for HashMap put
+        // Space: O(m) for the key
+        dp.put(key,ans);
+        return ans;
+    }
+}

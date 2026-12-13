@@ -1,0 +1,32 @@
+class Solution {
+    int dp[][];
+    public int longestGoodSubsequence(int[] nums) {
+        for(int i = 0;i<nums.length;i++){
+            nums[i] = i;
+        }
+        int n = nums.length;
+        dp = new int[n+1][n+1];
+        for(int d[]:dp)Arrays.fill(d,-1);
+        return solve(0,-1,nums);
+    }
+        public int solve(int curr,int last,int nums[]){
+        if(curr>=nums.length)return 0;
+        int maxLen = 0;
+        if(dp[curr+1][last+1]!=-1)return dp[curr+1][last+1];
+        maxLen = Math.max(maxLen,solve(curr+1,last,nums));
+        if(last==-1 || isPrime(nums[curr],nums[last])){
+            maxLen = Math.max(maxLen,1+solve(curr+1,curr,nums));
+        }
+        return dp[curr+1][last+1] = maxLen;
+    }
+
+    public boolean isPrime(int i,int j){
+        if(i-j==0)return true;
+        int diff = Math.abs(i-j);
+        if(diff<2)return false;
+        for(int val = 2;val*val<=diff;val++){
+            if(diff%val==0)return false;
+        }
+        return true;
+    }
+}

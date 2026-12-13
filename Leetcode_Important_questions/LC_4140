@@ -1,0 +1,24 @@
+class Solution {
+    public long countPairs(int[] nums, int d) {
+        long ans = 0L;
+        int n = nums.length;
+        //Map of sum, frequency of that sum occured till and before (j-d) index
+        Map<Integer,Integer> hm = new HashMap<>();
+        for(int i = d;i<n;i++){
+            int j = i-d;
+            int sumI = getDigSum(nums[i]);
+            int sumJ = getDigSum(nums[j]);
+            hm.put(sumJ,hm.getOrDefault(sumJ,0)+1);
+            ans+=(hm.getOrDefault(sumI,0));
+        }
+        return ans;
+    }
+    public int getDigSum(int a){
+        int ds1 = 0;
+        while(a>0){
+            ds1+=a%10;
+            a/=10;
+        }
+        return ds1;
+    }
+}

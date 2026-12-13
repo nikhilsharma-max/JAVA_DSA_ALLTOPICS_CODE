@@ -1,0 +1,17 @@
+class Solution {
+    public String replaceDigits(String s) {
+        StringBuilder sb = new StringBuilder(s);
+        for(int i = 0;i<s.length()-1;i+=2){
+            char ch = shift(sb.charAt(i),sb.charAt(i+1));
+            System.out.println(ch);
+            sb.setCharAt(i+1,ch);
+        }
+        return sb.toString();
+    }
+
+    public Character shift(char ch, char number){
+        int num = number-'0';
+        char newChar = (char)(ch+num);
+        return newChar;
+    }
+}

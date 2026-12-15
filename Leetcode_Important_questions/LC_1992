@@ -1,0 +1,48 @@
+class Solution {
+    public int[][] findFarmland(int[][] land) {
+        int n = land.length;
+        int m = land[0].length;
+        ArrayList<int[]> list= new ArrayList<>(); 
+        for(int i = 0;i<n;i++){
+            for(int j = 0;j<m;j++){
+                if(land[i][j]==1){
+                    int newAns[] = bfs(land,i,j);
+                    list.add(newAns);
+                }
+            }
+        }
+        if(list.size()==0)return new int[][]{};
+        int result[][] = new int[list.size()][4];
+        for(int i = 0;i<list.size();i++){
+            result[i] = list.get(i);
+        }
+        return result;
+    }
+
+    public int[] bfs(int land[][],int i,int j){
+        Queue<int[]> q = new LinkedList<>();
+        int dir[][] = new int[][]{{0,1},{1,0}};
+        int ans[] = new int[4];
+        ans[0] = i;
+        ans[1] = j;
+        land[i][j] = -1;
+        q.add(new int[]{i,j});
+        while(!q.isEmpty()){
+            int curr[] = q.remove();
+            ans[2] = curr[0];
+            ans[3] = curr[1];
+            
+            for(int d[]:dir){
+                int ni = curr[0]+d[0];
+                int nj = curr[1]+d[1];
+                if( (ni>=land.length) || (nj>=land[0].length) ||(land[ni][nj]!=1)){
+                    continue;
+                }
+                q.add(new int[]{ni,nj});
+                land[ni][nj] = -1;
+            }
+        }
+        return ans;
+    }
+
+}

@@ -1,0 +1,24 @@
+class Solution {
+    public List<List<Integer>> findWinners(int[][] matches) {
+        HashMap<Integer,Integer> hm = new HashMap<>();
+        for(int[] arr:matches){
+            hm.put(arr[0],hm.getOrDefault(arr[0],0));
+            hm.put(arr[1],hm.getOrDefault(arr[1],0)+1);
+        }
+        List<Integer> lostOne = new ArrayList<>();
+        List<Integer> lostZero = new ArrayList<>();
+        for(int key:hm.keySet()){
+            if(hm.get(key)==0){
+                lostZero.add(key);
+            }else if(hm.get(key)==1){
+                lostOne.add(key);
+            }
+        }
+        Collections.sort(lostZero);
+        Collections.sort(lostOne);
+        List<List<Integer>> result = new ArrayList<>();
+        result.add(lostZero);
+        result.add(lostOne);
+        return result;
+    }
+}

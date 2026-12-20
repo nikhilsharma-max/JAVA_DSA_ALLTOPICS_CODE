@@ -1,0 +1,73 @@
+//Solution 1: This will give TLE, see solution 2 given below
+class Solution {
+    int MOD = 1_000_000_007;
+    int dp[][];
+    public int countGoodArrays(int[] nums) {
+        int n = nums.length;
+        if(n==1)return nums[0];
+        dp = new int[n+1][101];
+        for(int d[]:dp)
+        Arrays.fill(d,-1);
+        int ans = 0;
+        for(int i = 1;i<=nums[0];i++){
+            ans = ans%MOD+solve(1,i,nums)%MOD;
+        }
+        return solve(0,0,nums);
+    }
+
+    public int solve(int i,int prev,int nums[]){
+        if(i==nums.length)return 1;
+        if(dp[i][prev]!=-1)return dp[i][prev];
+        int val = nums[i];
+        int ans = 0;
+        for(int step = 1;step<=val;step++){
+            if(i!=0){
+                if(Math.abs(step - prev) <= 1){
+                    ans = (ans + solve(i+1,step,nums)) % MOD;
+                }
+            }else{
+                ans = (ans + solve(i+1,step,nums)) % MOD;
+            }
+        }
+        return dp[i][prev] = ans;
+    }
+}
+
+//Solution 02
+class Solution {
+    static final int MOD = 1_000_000_007;
+    static final int MAX = 100;
+
+    public int countGoodArrays(int[] nums) {
+        int n = nums.length;
+        long[] dp = new long[MAX + 2];   // 1-based indexing
+
+        // Base case: first position
+        for (int v = 1; v <= nums[0]; v++) {
+            dp[v] = 1;
+        }
+
+        for (int i = 1; i < n; i++) {
+            // prefix[v] = sum of dp[1..v]
+            long[] prefix = new long[MAX + 2];
+            for (int v = 1; v <= MAX; v++) {
+                prefix[v] = (prefix[v - 1] + dp[v]) % MOD;
+            }
+
+            long[] newDp = new long[MAX + 2];
+            for (int v = 1; v <= nums[i]; v++) {
+                int L = Math.max(1, v - 1);
+                int R = Math.min(MAX, v + 1);
+                // sum of previous endings in [L, R]
+                newDp[v] = (prefix[R] - prefix[L - 1] + MOD) % MOD;
+            }
+            dp = newDp;
+        }
+
+        long ans = 0;
+        for (int v = 1; v <= MAX; v++) {
+            ans = (ans + dp[v]) % MOD;
+        }
+        return (int) ans;
+    }
+}

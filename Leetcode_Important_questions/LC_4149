@@ -1,0 +1,22 @@
+class Solution {
+    public long extremumRatioSum(int[] nums) {
+        long ans = 0L;
+        long countSubWithEqualNum = 0L;
+        int l = 0;
+        int r = 0;
+        int n = nums.length;
+        while((l<n) && (r<n)){
+            if(nums[r]==nums[l]){
+                r++;
+            }else{
+                long nn = r-l;
+                ans += (nn)*(nn+1)/2;
+                l = r;
+            }
+        }
+        long nn = r-l;
+        ans+= (nn)*(nn+1)/2;
+        
+        return ans + countSubWithEqualNum;
+    }
+}

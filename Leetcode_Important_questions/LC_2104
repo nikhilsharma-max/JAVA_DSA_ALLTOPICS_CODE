@@ -1,0 +1,16 @@
+class Solution {
+    public long subArrayRanges(int[] nums) {
+        long range = 0L;
+        int n = nums.length;
+        for(int i = 0;i<n;i++){
+            long max = (long)nums[i];
+            long min = (long)nums[i];
+            for(int j = i;j<n;j++){
+                min = Math.min(min,(long)nums[j]);
+                max = Math.max(max,(long)nums[j]);
+                range = range + (max-min);
+            }
+        }
+        return range;
+    }
+}

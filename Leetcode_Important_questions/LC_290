@@ -1,0 +1,24 @@
+//One of the most confusing question I found
+//For test case where s="dog cat dog" and pattern = "abb",
+//why the answer is false, even when I can map both the
+//b's to dog and a to cat.
+class Solution {
+    public boolean wordPattern(String pattern, String s) {
+        String word[] = s.trim().split("\\s+");
+        Map<Character,Integer> charToIdx = new HashMap<>();
+        Map<String,Integer> stringToIdx = new HashMap<>();
+        int n = pattern.length();
+        if(word.length!=n)return false;
+        for(int i = 0;i<n;i++){
+            if(
+                !Objects.equals(
+                    charToIdx.getOrDefault(pattern.charAt(i), 0),
+                    stringToIdx.getOrDefault(word[i], 0)
+                )
+            )return false;
+            charToIdx.put(pattern.charAt(i),i+1);
+            stringToIdx.put(word[i],i+1);
+        }
+        return true;
+    }
+}

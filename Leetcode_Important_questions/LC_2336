@@ -1,0 +1,81 @@
+class SmallestInfiniteSet {
+
+    TreeSet<Integer> ts;
+    public SmallestInfiniteSet() {
+        ts = new TreeSet<>();
+        for(int i = 1;i<1001;i++){
+            ts.add(i);
+        }
+    }
+    
+    public int popSmallest() {
+        return ts.pollFirst();
+    }
+    
+    public void addBack(int num) {
+        ts.add(num);
+    }
+}
+
+/**
+ * Your SmallestInfiniteSet object will be instantiated and called as such:
+ * SmallestInfiniteSet obj = new SmallestInfiniteSet();
+ * int param_1 = obj.popSmallest();
+ * obj.addBack(num);
+ */
+
+
+
+
+// Code with TC and SC 
+class SmallestInfiniteSet {
+
+    TreeSet<Integer> ts;
+
+    /**
+     * Initializes the SmallestInfiniteSet with numbers 1 to 1000.
+     *
+     * Time Complexity: O(N log N) -> O(1000 log 1000), which simplifies to O(1) 
+     *                  since N = 1000 is a fixed constant. Inserting N elements 
+     *                  into a TreeSet takes O(log N) per insertion.
+     * Space Complexity: O(N) -> O(1000), which simplifies to O(1) auxiliary space 
+     *                   to store up to 1000 nodes in the Red-Black Tree.
+     */
+    public SmallestInfiniteSet() {
+        ts = new TreeSet<>();
+        for (int i = 1; i < 1001; i++) {
+            ts.add(i);
+        }
+    }
+    
+    /**
+     * Removes and returns the smallest integer in the set.
+     *
+     * Time Complexity: O(log k) -> O(log 1000) ≈ O(1), as finding, removing, 
+     *                  and rebalancing the leftmost node in a Red-Black Tree 
+     *                  takes logarithmic time relative to current set size k.
+     * Space Complexity: O(1), no extra memory is allocated during removal.
+     */
+    public int popSmallest() {
+        return ts.pollFirst();
+    }
+    
+    /**
+     * Adds a positive integer back into the set if it is not already present.
+     *
+     * Time Complexity: O(log k) -> O(log 1000) ≈ O(1), as searching and inserting 
+     *                  into the Red-Black Tree takes logarithmic time.
+     * Space Complexity: O(1) per call (creates at most one new tree node if 
+     *                   the element is not already present).
+     */
+    public void addBack(int num) {
+        ts.add(num);
+    }
+}
+
+/**
+ * Your SmallestInfiniteSet object will be instantiated and called as such:
+ * SmallestInfiniteSet obj = new SmallestInfiniteSet();
+ * int param_1 = obj.popSmallest();
+ * obj.addBack(num);
+ */

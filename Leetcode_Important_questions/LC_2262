@@ -1,0 +1,39 @@
+class Solution {
+    public long appealSum(String s) {
+        int n = s.length();
+        long totalSubstrings = (long) n * (n + 1) / 2;
+
+        // which characters actually appear
+        boolean[] isPresent = new boolean[26];
+        for (char ch : s.toCharArray()) {
+            isPresent[ch - 'a'] = true;
+        }
+
+        long ans = 0;
+
+        for (int c = 0; c < 26; c++) {
+            if (!isPresent[c]) continue;          // skip characters that never appear
+
+            // count substrings that do NOT contain character ('a'+c)
+            long avoid = 0;
+            int gap = 0;                          // current gap length
+
+            for (int j = 0; j < n; j++) {
+                if (s.charAt(j) - 'a' == c) {
+                    // close the previous gap
+                    avoid += (long) gap * (gap + 1) / 2;
+                    gap = 0;
+                } else {
+                    gap++;
+                }
+            }
+            // don't forget the final gap after the last occurrence
+            avoid += (long) gap * (gap + 1) / 2;
+
+            // substrings that contain at least one occurrence of this character
+            ans += totalSubstrings - avoid;
+        }
+
+        return ans;
+    }
+}

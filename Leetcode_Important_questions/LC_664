@@ -1,0 +1,37 @@
+class Solution {
+    int n;
+    int dp[][];
+    public int strangePrinter(String s) {
+        n = s.length();
+        dp = new int[n+1][n+1];
+        for(int d[]:dp)Arrays.fill(d,-1);
+        return solve(0, n - 1, s);
+    }
+
+    public int solve(int l, int r, String s) {
+        if (l == r) return 1;
+        if (l > r) return 0;
+        if(dp[l][r]!=-1)return dp[l][r];
+        int i = l + 1;
+        // skip consecutive characters that are same as s[l]
+        while (i <= r && s.charAt(i) == s.charAt(l)) {
+            i++;
+        }
+
+        // whole substring is the same character
+        if (i == r + 1) return 1;
+
+        // basic case: print the group of s[l] in one turn, then solve the rest
+        int lalach = 1 + solve(i, r, s);
+
+        // try to combine the print of s[l] with a later occurrence of the same character
+        for (int j = i; j <= r; j++) {
+            if (s.charAt(j) == s.charAt(l)) {
+                int ans = solve(i, j - 1, s) + solve(j, r, s);
+                lalach = Math.min(lalach, ans);
+            }
+        }
+
+        return dp[l][r] = lalach;
+    }
+}

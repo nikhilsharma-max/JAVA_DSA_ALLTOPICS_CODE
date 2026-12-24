@@ -1,0 +1,108 @@
+//Solution 01: By Dijkstra's algorithm: Perfect to submit
+
+//Que: Can you think why I've made the graph 
+// directed even when the question has said
+// to make it undirected
+class Solution {
+    public int[] shortestDistanceAfterQueries(int n, int[][] queries) {
+        int m = queries.length;
+        int result[] = new int[m];
+        ArrayList<Integer> adj[] = new ArrayList[n];
+        for(int i = 0;i<n;i++){
+            adj[i] = new ArrayList<>();
+        }
+        //building initial nodes
+        for(int i = 0;i<n-1;i++){
+            adj[i].add(i+1);
+            //adj[i+1].add(i);
+        }
+        for(int i = 0;i<m;i++){
+            int newEdge[] = queries[i];
+            int u = newEdge[0];
+            int v = newEdge[1];
+            if(v<u){
+                v = u;
+                u = newEdge[1];
+            }
+            adj[newEdge[0]].add(newEdge[1]);
+            //adj[newEdge[1]].add(newEdge[0]);
+            result[i] = shortestDistDijkstra(adj,n);
+        }
+        return result;
+    }
+
+    private int shortestDistDijkstra(ArrayList<Integer> adj[],int n){
+        //storing distance in 1st index and node in 0th index
+        PriorityQueue<int[]> pq = new PriorityQueue<>((a,b)->Integer.compare(a[1],b[1]));
+        pq.add(new int[]{0,0});
+        int dist[] = new int[n];
+        Arrays.fill(dist,Integer.MAX_VALUE);
+        dist[0] = 0;
+        while(!pq.isEmpty()){
+            int[] curr = pq.remove();
+            if(curr[0]==n-1)return dist[curr[0]];
+            if(dist[curr[0]]<curr[1])continue;
+            //go to each neighbour and perform relexation
+            ArrayList<Integer> neigh = adj[curr[0]];
+            for(int ne:neigh){
+                if(dist[curr[0]]+1<dist[ne]){
+                    dist[ne] = dist[curr[0]]+1;
+                    pq.add(new int[]{ne,dist[ne]});
+                }
+            }
+        }
+        return dist[n-1];
+    }
+}
+
+
+//Solution 02: By using normal BFS:Gives TLE for large test cases
+class Solution {
+    public int[] shortestDistanceAfterQueries(int n, int[][] queries) {
+        int m = queries.length;
+        int result[] = new int[m];
+        ArrayList<Integer> adj[] = new ArrayList[n];
+        for(int i = 0;i<n;i++){
+            adj[i] = new ArrayList<>();
+        }
+        //building initial nodes
+        for(int i = 0;i<n-1;i++){
+            adj[i].add(i+1);
+            //adj[i+1].add(i);
+        }
+        for(int i = 0;i<m;i++){
+            int newEdge[] = queries[i];
+            int u = newEdge[0];
+            int v = newEdge[1];
+            if(v<u){
+                v = u;
+                u = newEdge[1];
+            }
+            adj[newEdge[0]].add(newEdge[1]);
+            //adj[newEdge[1]].add(newEdge[0]);
+            //result[i] = shortestDistDijkstra(adj,n);
+            result[i] = bfs(adj,n);
+        }
+        return result;
+    }
+
+    private int bfs(ArrayList<Integer> adj[],int n){
+        int level = 0;
+        Queue<Integer> q = new LinkedList<>();
+        q.add(0);
+        while(!q.isEmpty()){
+            int size = q.size();
+            while(size-- >0){
+                int curr = q.remove();
+                if(curr==n-1)return level;
+                //go to each neighbour and perform relexation
+                ArrayList<Integer> neigh = adj[curr];
+                for(int ne:neigh){
+                    q.add(ne);
+                }         
+            }
+            level++;
+        }
+        return level;
+    }
+}

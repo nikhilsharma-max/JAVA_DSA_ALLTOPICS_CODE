@@ -1,0 +1,44 @@
+class Solution {
+    int dp[][];
+    public int minimumDeleteSum(String s1, String s2) {
+        int n = s1.length();
+        int m = s2.length();
+        dp = new int[n+1][m+1];
+        for(int d[]:dp)Arrays.fill(d,-1);        
+        return solve(0,0,s1,s2);
+    }
+
+    private int solve(int i, int j,String s1,String s2){
+        int n = s1.length();
+        int m = s2.length();
+        if(dp[i][j]!=-1)return dp[i][j];
+        if(i==n && j==m)return dp[i][j] = 0;
+        
+        if(i==n){
+            // int val = 0;
+            // while(j!=m){
+            //     val+= s2.charAt(j);
+            //     j++;
+            // }
+            // return dp[i][j] = val;
+            return dp[i][j]  = s2.charAt(j)+solve(i,j+1,s1,s2);
+        }
+        if(j==m){
+            // int val = 0;
+            // while(i!=n){
+            //     val+=s1.charAt(i);
+            //     i++;
+            // }
+            // return dp[i][j] = val;
+            return dp[i][j] = s1.charAt(i)+solve(i+1,j,s1,s2);
+        }
+        if(s1.charAt(i)==s2.charAt(j)){
+            return solve(i+1,j+1,s1,s2);
+        }
+
+        int ans = Integer.MAX_VALUE;
+        ans = Math.min(ans,s1.charAt(i)+solve(i+1,j,s1,s2));
+        ans = Math.min(ans,s2.charAt(j)+solve(i,j+1,s1,s2));
+        return dp[i][j] = ans;
+    }
+}

@@ -1,0 +1,37 @@
+class Solution {
+    public int[] restoreArray(int[][] adjacentPairs) {
+        Map<Integer,List<Integer>> adj = new HashMap<>();
+        Map<Integer,Integer> indeg = new HashMap<>();
+        for(int pair[]:adjacentPairs){
+            adj.computeIfAbsent(pair[0],k->new ArrayList<>()).add(pair[1]);
+            adj.computeIfAbsent(pair[1],k->new ArrayList<>()).add(pair[0]);
+            indeg.put(pair[0],indeg.getOrDefault(pair[0],0)+1);
+            indeg.put(pair[1],indeg.getOrDefault(pair[1],0)+1);
+        }
+        int start = -1;
+        for (Map.Entry<Integer, Integer> e : indeg.entrySet()) {
+            if (e.getValue() == 1) {
+                start = e.getKey();
+                break;
+            }
+        }
+        //make the result array and fill it using dfs or bfs, I'll go with recursion(dfs)
+        Set<Integer> visited = new HashSet<>();
+        int result[] = new int[indeg.size()];
+        //DFS
+        dfsFill(adj,visited,result,start,0);
+        return result;
+    }
+    private void dfsFill(Map<Integer, List<Integer>> adj, Set<Integer> visited,
+                        int[] result, int curr, int i) {
+        visited.add(curr);
+        result[i] = curr;
+
+        for (int ne : adj.get(curr)) {
+            if (!visited.contains(ne)) {
+                dfsFill(adj, visited, result, ne, i + 1);
+                return;          // only one continuation on a path
+            }
+        }
+    }
+}

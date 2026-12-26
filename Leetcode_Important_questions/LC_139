@@ -1,0 +1,94 @@
+class Solution {
+    int dp[];
+    public boolean wordBreak(String s, List<String> wordDict) {
+        dp = new int[s.length()+1];
+        Arrays.fill(dp,-1);
+        return isPossible(s,wordDict,0);
+    }
+    private boolean isPossible(String s,List<String> words,int i){
+        int n = s.length();
+        if(i==n)return true;
+        if(dp[i]!=-1){
+            return (dp[i]==0)?false:true;
+        }
+        boolean ans = false;
+
+        //perform matching and take the current word
+        
+        for(int j = 0;j<words.size();j++){
+            String dictWord = words.get(j);
+            boolean isForming = true;
+            for(int k = 0;k<dictWord.length();k++){
+                if((i+k>=n) || (s.charAt(i+k)!=dictWord.charAt(k))){
+                    isForming = false;
+                    break;
+                }
+            }
+            if(isForming){
+                ans |= isPossible(s,words,i+dictWord.length());
+            }
+        }
+        dp[i] = (ans)?1:0;
+        return ans;
+    }
+}
+
+
+//Commented code with time and space complexity
+class Solution {
+    int dp[];                                   // O(1) space declaration
+
+    public boolean wordBreak(String s, List<String> wordDict) {
+        // O(n) time – create and initialize memo array of size n+1
+        dp = new int[s.length() + 1];
+        Arrays.fill(dp, -1);                    // O(n)
+
+        // Overall time complexity of the whole solution:
+        // O(n * m * L) where
+        //   n = s.length()
+        //   m = wordDict.size()
+        //   L = average / max length of a word in the dictionary
+        return isPossible(s, wordDict, 0);      // O(n * m * L)
+    }
+
+    private boolean isPossible(String s, List<String> words, int i) {
+        int n = s.length();                     // O(1)
+
+        // Base case – reached the end of the string
+        if (i == n) return true;                // O(1)
+
+        // Memoization check
+        if (dp[i] != -1) {                      // O(1)
+            return (dp[i] == 0) ? false : true; // O(1)
+        }
+
+        boolean ans = false;                    // O(1)
+
+        // Try every word in the dictionary starting at index i
+        // Outer loop: O(m)
+        for (int j = 0; j < words.size(); j++) {               // O(m)
+            String dictWord = words.get(j);                    // O(1)
+
+            // Check whether dictWord matches s[i ... i+len-1]
+            // This matching costs O(L) where L = dictWord.length()
+            boolean isForming = true;                          // O(1)
+            for (int k = 0; k < dictWord.length(); k++) {      // O(L)
+                if ((i + k >= n) || (s.charAt(i + k) != dictWord.charAt(k))) {
+                    isForming = false;                         // O(1)
+                    break;                                     // O(1)
+                }
+            }
+
+            // If the word matches, recurse from the new position
+            // The recursive call itself is memoized, so each starting
+            // index i is processed only once → total over all calls: O(n)
+            if (isForming) {
+                ans |= isPossible(s, words, i + dictWord.length()); // O(1) amortized (memo)
+            }
+        }
+
+        // Store the result for index i
+        dp[i] = (ans) ? 1 : 0;                  // O(1)
+        return ans;                             // O(1)
+    }
+}

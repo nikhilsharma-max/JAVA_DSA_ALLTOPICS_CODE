@@ -1,0 +1,25 @@
+class Solution {
+    int MOD = 10_000_000_07;
+    public int countNicePairs(int[] nums) {
+       int ans = 0; 
+       Map<Integer,Integer> hm = new HashMap<>();
+       for(int num:nums){
+            int val = num-rev(num);
+            ans += ((hm.getOrDefault(val,0))%MOD);
+            ans%=MOD;
+            hm.put(val,(hm.getOrDefault(val,0)%MOD+1)%MOD);
+       }
+        return ans;
+    }
+
+    public int rev(int num){
+        int ans = 0;
+        while(num>0){
+            int rem = num%10;
+            ans = ans*10+rem;
+            num/=10;
+        }
+        return ans;
+    }
+
+}

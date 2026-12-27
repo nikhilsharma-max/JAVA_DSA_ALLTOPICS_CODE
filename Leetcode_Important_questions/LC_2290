@@ -1,0 +1,32 @@
+class Solution {
+    int dirn[][] = {{-1,0},{1,0},{0,1},{0,-1}};
+    public int minimumObstacles(int[][] grid) {
+        int m = grid.length;
+        int n = grid[0].length;
+        int result[][] = new int[m][n];
+        for(int res[]:result)Arrays.fill(res,Integer.MAX_VALUE);
+        result[0][0] = 0;
+        PriorityQueue<int[]> pq = new PriorityQueue<>((a,b)->Integer.compare(a[0],b[0]));
+        pq.add(new int[]{0,0,0});//(dist,i,j)
+        while(!pq.isEmpty()){
+            int[] curr = pq.remove();
+            int dist = curr[0];
+            int i = curr[1];
+            int j = curr[2];
+            int currNodeDist = result[i][j];
+            if(currNodeDist<dist)continue;
+            //relexation
+            for(int d[]:dirn){
+                int ni = i+d[0];
+                int nj = j+d[1];
+                if(ni<0 || nj<0 || ni>=m || nj>=n)continue;
+                int wt = grid[ni][nj];
+                if(currNodeDist+wt<result[ni][nj]){
+                    result[ni][nj] = currNodeDist+wt;
+                    pq.add(new int[]{result[ni][nj],ni,nj});
+                }
+            }
+        }
+        return result[m-1][n-1];
+    }
+}

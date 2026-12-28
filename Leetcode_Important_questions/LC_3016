@@ -1,3 +1,30 @@
+//Solution 01
+class Solution {
+    public int minimumPushes(String word) {
+        int n = word.length();
+        int freq[] = new int[26];
+        for(char ch : word.toCharArray()){
+            freq[ch-'a']++;
+        }
+        freq = Arrays.stream(freq)
+                            .boxed()
+                            .sorted(Collections.reverseOrder())
+                            .mapToInt(Integer::intValue)
+                            .toArray();
+        int press = 1;
+        int ans = 0;
+        for(int i = 0;i<26;i++){
+            press = (i/8 + 1);
+            ans += (press*freq[i]);
+        }
+        
+        return ans;
+    }
+}
+
+
+//Solution 02
+//Also solved on 28 Dec
 class Solution {
     public int minimumPushes(String word) {
         int ans = 0;

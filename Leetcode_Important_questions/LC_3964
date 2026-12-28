@@ -1,0 +1,34 @@
+class Solution {
+    public int minLights(int[] nums) {
+        int n = nums.length;
+        Map<Integer,List<Integer>> hm = new HashMap<>();
+        for(int i = 0;i<n;i++){ 
+            if(nums[i]==0)continue;
+            int st = Math.max(0,i-nums[i]);
+            int ed = Math.min(n-1,i+nums[i]);
+            hm.put(st,hm.computeIfAbsent(st,k->new ArrayList<>())).add(ed);
+        }
+        int ans = 0;
+        int currEnd = Integer.MIN_VALUE;
+        int currSt = Integer.MAX_VALUE;
+        for(int i = 0;i<n;i++){
+            if(hm.containsKey(i)){
+                currSt = Math.min(currSt,i);
+                List<Integer> endRange = hm.get(i);
+                for(int j = 0;j<endRange.size();j++){
+                    currEnd = Math.max(currEnd,endRange.get(j));
+                }
+            }
+            if((i>=currSt) && (i<=currEnd)){
+                continue;
+            }else{
+                ans++;
+                currSt = Math.min(currSt,i);
+                currEnd = Math.max(currEnd,i+2);
+                hm.put(i,hm.computeIfAbsent(i,k->new ArrayList<>())).add(i+2);
+
+            }
+        }
+        return ans;
+    }
+}

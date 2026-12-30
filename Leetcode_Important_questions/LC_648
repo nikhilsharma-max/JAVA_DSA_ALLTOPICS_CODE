@@ -1,0 +1,24 @@
+class Solution {
+    public String replaceWords(List<String> dictionary, String sentence) {
+        Set<String> hs = new HashSet<>();
+        String arr[] = sentence.split(" ");
+        StringBuilder ans = new StringBuilder("");
+        for(String s:dictionary){
+            //StringBuilder sb = new StringBuilder(s);
+            hs.add(s);
+        }
+        for(String s:arr){
+            StringBuilder sb = new StringBuilder("");
+            for(int i = 0;i<s.length();i++){
+                sb.append(s.charAt(i));
+                if(hs.contains(sb.toString())){
+                    break;
+                }
+            }
+            ans.append(sb);
+            ans.append(" ");
+        }
+        ans.deleteCharAt(ans.length()-1);
+        return ans.toString();
+    }
+}

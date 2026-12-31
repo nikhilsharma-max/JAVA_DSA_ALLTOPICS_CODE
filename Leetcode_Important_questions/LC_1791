@@ -1,0 +1,17 @@
+//Solution 01
+class Solution {
+    public int findCenter(int[][] edges) {
+        Map<Integer,List<Integer>> adj = new HashMap<>();
+        for(int ed[]:edges){
+            adj.computeIfAbsent(ed[0],k-> new ArrayList<>()).add(ed[1]);
+            adj.computeIfAbsent(ed[1],k-> new ArrayList<>()).add(ed[0]);
+        }
+        int V = adj.size();
+        for(int key:adj.keySet()){
+            if(adj.get(key).size()==V-1)return key;
+        }
+        return -1;
+    }
+}
+
+//Solution 02

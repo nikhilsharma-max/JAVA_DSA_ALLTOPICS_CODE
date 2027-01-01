@@ -1,0 +1,59 @@
+// Approach-1 (Using hashmaps)--Works well
+// T.C : O(n)
+// S.C : O(n)
+class Solution {
+    public int[] queryResults(int limit, int[][] queries) {
+        int n = queries.length;
+        int[] result = new int[n];
+        
+        Map<Integer, Integer> colormp = new HashMap<>(); // color -> count
+        Map<Integer, Integer> ballmp = new HashMap<>(); // ball -> color
+        
+        for (int i = 0; i < n; i++) {
+            int ball = queries[i][0];
+            int color = queries[i][1];
+            
+            if (ballmp.containsKey(ball)) { // already colored ball
+                int prevColor = ballmp.get(ball);
+                colormp.put(prevColor, colormp.get(prevColor) - 1);
+                
+                if (colormp.get(prevColor) == 0) {
+                    colormp.remove(prevColor);
+                }
+            }
+            
+            ballmp.put(ball, color);
+            colormp.put(color, colormp.getOrDefault(color, 0) + 1);
+            
+            result[i] = colormp.size();
+        }
+        
+        return result;
+    }
+}
+
+
+//Approach 2 -- Gives TLE
+class Solution {
+    public int[] queryResults(int limit, int[][] queries) {
+        int n = queries.length;
+        int result[] = new int[n];
+        int color[] = new int[limit+1];
+        Arrays.fill(color,-1);
+        Map<Integer,Integer> hm = new HashMap<>();
+        for(int i = 0;i<n;i++){
+            int q[]=queries[i];
+            int prevCol = color[q[0]];
+            if(prevCol!=-1){
+                hm.put(prevCol,hm.get(prevCol)-1);
+                if(hm.get(prevCol)==0){
+                    hm.remove(prevCol);
+                }
+            }
+            hm.put(q[1],hm.getOrDefault(q[1],0)+1);
+            color[q[0]] = q[1];
+            result[i] = hm.size();
+        }
+        return result;
+    }
+}

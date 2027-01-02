@@ -1,0 +1,25 @@
+class Solution {
+    public int secondHighest(String s) {
+        int firstL = -1;
+        int secL = -1;
+        for(int i = 0;i<s.length();i++){
+            char ch = s.charAt(i);
+            if(!Character.isDigit(ch))continue;
+            int num = ch-'0';
+            if(firstL==-1){
+                firstL = num;
+            }else{
+                if(num>firstL){
+                    secL = firstL;
+                    firstL = num;
+                }else{
+                    if(((secL==-1)|| (num>secL)) && (num!=firstL))
+                        secL = num;
+                }
+            }
+            
+        }
+        if((firstL==secL) || (secL==-1))return -1;
+        return secL;
+    }
+}
